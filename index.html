@@ -35,7 +35,7 @@ em{color:var(--mint);font-style:normal}
 .disc:before{content:"";position:absolute;inset:-1.6%;border-radius:50%;border:2px solid #ffffff75;box-shadow:0 12px 64px #8a56ff66}
 .disc:after{content:"";position:absolute;left:45.5%;top:-4%;width:9%;height:9%;clip-path:polygon(0 0,100% 0,50% 100%);background:white;filter:drop-shadow(0 3px 4px #0005)}
 #wheel{background:radial-gradient(circle,#06031b66,transparent 70%),var(--wheel);border-radius:50%;position:absolute;inset:0;transform:rotate(0deg);transition:transform 2.8s cubic-bezier(.15,.55,.16,1)}
-#wheel span{position:absolute;left:50%;top:50%;font-weight:800;font-size:5.25cqw;text-shadow:0 1px 5px #17102da8;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-33cqw) rotate(calc(-1 * var(--angle)))}
+#wheel span{position:absolute;left:50%;top:50%;font-weight:800;font-size:5.25cqw;text-shadow:0 1px 5px #17102da8;transition:inherit;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-33cqw) rotate(calc(var(--upright,0deg) - var(--angle)))}
 button{color:white;position:absolute;inset:34.5%;border-radius:50%;background:#211d43;border:3px solid #ffffffcf;box-shadow:0 4px 20px #0006;cursor:pointer;font:900 4.8cqw/1 ui-rounded,system-ui,sans-serif;letter-spacing:.04em}
 button:hover{background:#3a3168}
 button svg{width:37%;display:block;margin:0 auto 7%}
@@ -45,6 +45,10 @@ output{min-height:1.8em;text-align:center;font-size:1.25rem;font-weight:700}
 .gallery img{width:100%;height:auto;border-radius:1.4rem;outline:1px solid #ffffff26;display:block}
 footer{padding:2rem 0 3rem;border-top:1px solid #ffffff24;flex-wrap:wrap}
 footer span{font-weight:500;color:var(--muted)}
+#accesibilidad{border-top:1px solid #ffffff24;padding:2.5rem 0 3rem}
+#accesibilidad h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+#accesibilidad p{max-width:70ch;margin:1.2rem 0 0;font-size:1.08rem}
+#accesibilidad strong{color:var(--ink)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;gap:2.5rem;padding:2.6rem 0 3rem}p{margin-inline:auto}h1{font-size:clamp(2.4rem,9vw,4.2rem);margin:.35em 0}.disc{width:min(82vw,345px)}.details{margin-top:.7rem}.gallery{grid-template-columns:repeat(3, min(72vw,290px));overflow-x:auto;padding:.1rem .1rem 1rem;scroll-snap-type:x mandatory}.gallery img{scroll-snap-align:start}header,nav,footer{gap:1rem;font-size:.9rem}header{padding:1rem 0}.brand{font-size:1.3rem}footer{justify-content:center}#jugar{padding:2rem 0}}
 @media(max-width:360px){header{flex-wrap:wrap;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#wheel{transition:none}}
@@ -79,6 +83,12 @@ footer span{font-weight:500;color:var(--muted)}
 <img loading="lazy" src="04-library.jpg" width="607" height="1320" alt="Seis ruletas de ejemplo y un botón para crear una nueva.">
 </div>
 </section>
+<section id="accesibilidad" aria-labelledby="accessTitle">
+<h2 id="accessTitle">Accesibilidad en iPhone y iPad</h2>
+<p><strong>Resultado sin animación.</strong> En Ajustes, abre Accesibilidad y entra en Movimiento. Al activar «Reducir movimiento», DecideYa muestra el resultado en cuanto tocas «Girar». Las opciones y las reglas de la ronda siguen siendo las mismas.</p>
+<p><strong>Modo oscuro.</strong> DecideYa sigue la apariencia del dispositivo. Puedes elegir el modo oscuro en «Pantalla y brillo» dentro de Ajustes.</p>
+<p>Si necesitas ayuda, <a href="support.html" hreflang="en">consulta la página de contacto</a> (en inglés).</p>
+</section>
 </main>
 <footer><span>© 2026 DecideYa</span><nav aria-label="Información"><a href="support.html" hreflang="en">Ayuda y contacto</a><a href="privacy.html" hreflang="en">Privacidad</a></nav></footer>
 <script>
@@ -93,6 +103,7 @@ spin.addEventListener('click',()=>{
   rotation+=1440+((360-winner*60-rotation%360)%360+360)%360
   spin.setAttribute('aria-disabled','true')
   result.textContent='Girando…'
+  wheel.style.setProperty('--upright',-rotation+'deg')
   wheel.style.transform='rotate('+rotation+'deg)'
   window.setTimeout(()=>{
     result.textContent='Hoy cenamos '+wheel.children[winner].textContent.toLowerCase()+'.'
